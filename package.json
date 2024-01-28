@@ -1,0 +1,23 @@
+{
+  "name": "KaizenWeb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fhernandezc184/KaizenWeb.git"
+  },
+  "keywords": [],
+  "author": "Bigotes.msi",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/fhernandezc184/KaizenWeb/issues"
+  },
+  "homepage": "https://github.com/fhernandezc184/KaizenWeb#readme",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
