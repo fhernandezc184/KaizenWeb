@@ -1,4 +1,4 @@
-const Workouts = require('./Workout')
+const Workouts = require('../DTO/Workout')
 const Workout = {
   get: async (req, res) => {
     const { id } = req.params

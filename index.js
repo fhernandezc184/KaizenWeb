@@ -1,74 +1,25 @@
 const mongoose = require('mongoose')
-
+const Workout = require('./DTO/Workout')
 mongoose.connect('mongodb+srv://KaizenAdminDb:ElVeranoEsAzul29^@kaizendb.eo6h7ll.mongodb.net/KaizenDb?retryWrites=true&w=majority')
 
-const User = mongoose.model('User', {
-  username: String,
-  firstName: String,
-  lastName : String,
-  phoneNumber: String,
-  email: String,
-  password : String,
-  dateOfBirth : Date,
-  roles : [String],
-  personalRecords :[ {
-    exerciseName : String,
-    exerciseId : String,
-    exerciseMaxWeight : Number,
-    exerciseMaxRerps : Number
-  }]
-})
-
-const createUser = async () => {
-  const user = new User({
-    username : 'Sadrac44',
-    firstName : 'Sadrac',
-    lastName : 'Ortiz',
-    phoneNumber : '61604415',
-    email : '',
-    password : 'Test123',
-    dateOfBirth : new Date('1990/01/23'),
-    roles : ['admin','trainer'],
-    personalRecords : []
+const createWorkout = async () =>{
+  const workout = new Workout({
+    workoutDate : '5/18/2024',
+    workoutExercises : [
+      {
+        exercise : {
+          exerciseName : 'Curl',
+          exerciseVideo : 'https://www.wikihow.com/images/thumb/0/07/Do-Bicep-Curls-Step-4-Version-5.jpg/550px-nowatermark-Do-Bicep-Curls-Step-4-Version-5.jpg.webp'
+        },
+        series : 4,
+        reps :  12
+      }
+    ],
+    timeToComplete : 80,
+    workoutType : 'Fuerza'
   })
-  const savedUser = await user.save()
-  console.log(savedUser)
+  const savedWorkout = workout.save();
+  console.log(savedWorkout)
 }
 
-createUser()
-
-const getAllUsers = async () => {
-  const users = await User.find()
-  console.log(users)
-}
-
-//getAllUsers()
-
-const searchUsers = async () => {
-  const user = await User.find({username: 'Bigotes.Msi'})
-  console.log(user)
-}
-
-//searchUsers()
-
-const searchUser = async () => {
-  const user = await User.findOne({username: 'Bigotes.Msi'})
-   console.log(user)
-}
-
-const updateUser = async () =>{
-  const user  = await User.findOne({username: 'Sadrac44'})
-  console.log(user)
-  user.email = 'Sadrac.Ortiz@gmail.com'
-  await user.save()
-}
-
-//updateUser()
-
-const deleteUser = async () => {
-  const user  = await User.findOne({username: 'Sadrac44'})
-  console.log(user)
-  await user.deleteOne()
-}
-
-//deleteUser()
+createWorkout()

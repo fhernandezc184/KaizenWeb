@@ -7,10 +7,10 @@ const loadInitialTemplate = () =>{
       <table class="table table-dark">
         <thead>
           <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
+            <th scope="col" style="display:none;">__id</th>
+            <th scope="col">Workout Date</th>
+            <th scope="col">Time To Complete</th>
+            <th scope="col">Workout Type</th>
           </tr>
         </thead>
         <tbody>
@@ -36,17 +36,45 @@ const loadEventListeners = () =>{
 
     workouts.map(
       workout =>{
-        workoutsHtml += `
+        let formatDate = new Date(workout.workoutDate)
+        workoutsHtml += `        
         <tr>
-          <th scope="row">${workout._id}</th>
-          <td>${workout.username}</td>
-          <td>${workout.firstName}</td>
-          <td>${workout.lastName}</td>
+          <th scope="row" style="display:none;">${workout._id}</th>
+          <td>${formatDate.toLocaleDateString('es-CR')}</td>
+          <td>${workout.timeToComplete} minutos</td>
+          <td>${workout.workoutType}</td>
+          <td><Button id="MagicButton">Colapse</Button></td>              
+        </tr>
+        <tr>
+        <table class="table table-dark" id="tableMagic">
+        <thead>
+          <tr>
+            <th scope="col" style="display:none;">__id</th>
+            <th scope="col">Workout Date</th>
+            <th scope="col">Time To Complete</th>
+            <th scope="col">Workout Type</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+        </table>
         </tr>
         `
-      }
+      } 
     )
+    
     document.querySelector('tbody').innerHTML = workoutsHtml
+    clickMagicButton()
+  })
+
+}
+
+
+const clickMagicButton = () => {
+  var button = document.getElementById('MagicButton')
+
+  button.addEventListener('click', () => {
+    alert('Hola 2')
   })
 
 }
@@ -90,7 +118,7 @@ const displayNewWorkoutCreation = () =>{
 const  getWorkoutsFromDatabase = async () =>{
   listOfWorkouts = []
 
-  let response = await fetch("/user",{
+  let response = await fetch("/api/workout",{
     method : 'GET',
     mode : 'same-origin',
     headers:{

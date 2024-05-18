@@ -1,5 +1,5 @@
 
-const Users = require('./User')
+const Users = require('../DTO/User')
 const User = {
   get: async (req, res) => {
     const { id } = req.params

@@ -1,9 +1,8 @@
 const mongoose = require('mongoose')
 
-const Exercise = mongoose.model('Exercise', {
-  exerciseId : {type : String, required : true},
+const Exercises = mongoose.model('Exercise', {
   exerciseName : {type:String, required: true, minLength : 3},
   exerciseVideo :  {type: String}
 })
 
-module.exports = Exercise
+module.exports = Exercises

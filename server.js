@@ -1,23 +1,19 @@
 const express = require('express')
 const mongoose = require('mongoose')
-const user = require('./user.controller')
+const workout = require('./Controllers/workout.controller')
+const userRouter = require('./Router/user.router')
+const workoutRouter = require('./Router/workout.router')
 const app = express()
-const port = 3000
+const port = 4000
 
 app.use(express.json())
+app.use(express.static("public"))
+//app.use('/api/', userRouter)
+app.use('/api/', workoutRouter)
 
 mongoose.connect('mongodb+srv://KaizenAdminDb:ElVeranoEsAzul29^@kaizendb.eo6h7ll.mongodb.net/KaizenDb?retryWrites=true&w=majority')
 
 
-
-app.get('/user', user.list)
-app.post('/user', user.create)
-app.get('/user/:id', user.get)
-app.put('/user:/id', user.update)
-app.patch('/user/:id', user.update)
-app.delete('/user/:id', user.destroy)
-
-app.use(express.static("client"))
 app.get('/', (req, res)=>{
   res.sendFile(`${__dirname}/index.html`)
 })
@@ -30,3 +26,5 @@ app.post('*', (req, res) =>{
 app.listen(port, () =>{
   console.log('App starting')
 })
+
+module.exports = app;
