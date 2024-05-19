@@ -4,7 +4,7 @@ const loadInitialTemplate = () =>{
     <h1>Workout</h1>
     
     <div>
-      <table class="table table-dark">
+      <table class="table table-dark table-striped">
         <thead>
           <tr>
             <th scope="col" style="display:none;">__id</th>
@@ -37,46 +37,45 @@ const loadEventListeners = () =>{
     workouts.map(
       workout =>{
         let formatDate = new Date(workout.workoutDate)
-        workoutsHtml += `        
+        workoutsHtml += `
         <tr>
           <th scope="row" style="display:none;">${workout._id}</th>
           <td>${formatDate.toLocaleDateString('es-CR')}</td>
           <td>${workout.timeToComplete} minutos</td>
           <td>${workout.workoutType}</td>
-          <td><Button id="MagicButton">Colapse</Button></td>              
+          <td><Button class="btn btn-primary" onclick="collapse(this)">Collapse</Button></td>              
         </tr>
-        <tr>
-        <table class="table table-dark" id="tableMagic">
-        <thead>
-          <tr>
-            <th scope="col" style="display:none;">__id</th>
-            <th scope="col">Workout Date</th>
-            <th scope="col">Time To Complete</th>
-            <th scope="col">Workout Type</th>
-          </tr>
-        </thead>
-        <tbody>
-        </tbody>
-        </table>
+        <tr class="collapse">
+          ${workout.workoutExercises.map(workoutExercise => {
+            let html = `
+              <td><a href="${workoutExercise.exercise.exerciseVideo}">${workoutExercise.exercise.exerciseName}<a/></td>
+              <td>${workoutExercise.series}</td>
+              <td>${workoutExercise.reps}</td>
+            `
+            return html
+          })}
         </tr>
         `
       } 
     )
     
     document.querySelector('tbody').innerHTML = workoutsHtml
-    clickMagicButton()
   })
 
 }
 
-
-const clickMagicButton = () => {
-  var button = document.getElementById('MagicButton')
-
-  button.addEventListener('click', () => {
-    alert('Hola 2')
-  })
-
+const collapse = (cell) =>{
+  var row = cell.parentElement.parentElement;
+  var target_row = row.parentElement.children[row.rowIndex];
+  if (cell.innerHTML === 'Collapse') { 
+    target_row.classList.remove('collapse')
+    target_row.classList.add('collapsing')
+    cell.innerHTML = 'Display'
+  } else {
+    cell.innerHTML = 'Collapse';
+    target_row.classList.remove('collapsing')
+    target_row.classList.add('collapse')
+  }
 }
 
 const addFromListener = () => {
