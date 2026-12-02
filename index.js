@@ -1,6 +1,6 @@
 const mongoose = require('mongoose')
 const Workout = require('./DTO/Workout')
-mongoose.connect('mongodb+srv://KaizenAdminDb:ElVeranoEsAzul29^@kaizendb.eo6h7ll.mongodb.net/KaizenDb?retryWrites=true&w=majority')
+mongoose.connect('')
 
 const createWorkout = async () =>{
   const workout = new Workout({
