@@ -11,7 +11,7 @@ app.use(express.static("public"))
 //app.use('/api/', userRouter)
 app.use('/api/', workoutRouter)
 
-mongoose.connect('mongodb+srv://KaizenAdminDb:ElVeranoEsAzul29^@kaizendb.eo6h7ll.mongodb.net/KaizenDb?retryWrites=true&w=majority')
+mongoose.connect('')
 
 
 app.get('/', (req, res)=>{
